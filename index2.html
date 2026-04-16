@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <style>
+    *{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0; 
+    font-family: "poppins",sans-serif;
+    text-decoration: none;
+    }
+    a{
+        color: #d5d5d5;
+    }
+    body{
+        background-image: url("images/photoc.jpg");
+        overflow-x: hidden;
+
+    
+    }
+    .hero-header{
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    background: #222;
+
+    }
+    .wrapper{
+    width: 1280px;
+    max-width: 95%;
+    margin: 0 auto;
+    padding: 0 20px;
+    }
+    header{
+    padding: 40px 0 30px;
+    display: flex;
+    justify-content:space-between ;
+    align-items: center;
+    flex-wrap: wrap;
+    }
+    .logo{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    }
+    .logo i{
+    height: 45px;
+    width: 45px;
+    margin-right: 2px;
+    background-color: #409151;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.5rem;
+    padding: 10px;
+    margin-right: 5px;
+    cursor: pointer;
+    text-align: center;
+    }
+    .logo .logo-text{
+        font-size: 24px;
+        font-weight: 500;
+        color: #fff;
+    }
+    nav .togglebtn{
+        width: 35px;
+        height: 35px;
+        position: absolute;
+        top: 45px;
+        right: 3%;
+        z-index: 5;
+        cursor: pointer;
+        display:none;
+    }
+    nav .togglebtn span{
+        display: block;
+        background-color: #409151;
+        margin: 5px 0px;
+        width: 100%;
+        height: 3px;
+        transition: 0.3s;
+        transition-property: transform, opacity;
+    }
+
+    nav .navlinks{
+        list-style-type: none;
+
+    }
+    nav .navlinks li{
+        display: inline-block;
+
+    }
+    nav .navlinks li a{
+        color: #e0e6e2;
+        margin-right: 4.9rem;
+        font-size: larger;
+        font: optional;
+        
+    }    
+    .container{
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding-top:0 3rem;
+    }
+    .container .my-pic{
+        width: 357px;
+        height: 400px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 15px solid #27472e;
+        box-shadow: 5px 7px 25px rgba(0,0,0,0.5);
+
+    }
+
+    .my-pic img{
+        height: 100%;
+        width: 100%;
+        transition: 0.5s;
+
+    }
+
+    .my-pic img:hover{
+        transform: scale(1.2);
+
+    }
+    .bio-text{
+        max-width: 500px;
+        display: flex;
+        flex-direction: column;
+        
+    }
+    .bio-text h5{
+        color: #e5eee8;
+        font-size: 18px;
+
+    }
+    .bio-text h5 span{
+        color: #00ed47;
+        font-size: 14px;
+    }
+    .bio-text h1{
+        color: #326b3f;
+        font-size: 3rem;
+
+    }
+    .bio-text p{
+        color: #e5e5ee;
+
+    }
+    .btn-group{
+        margin: 45px 0 ;
+
+    }
+    .btn-group .btn{
+        border-color: #d5d5d5;
+        color: #fff;
+        background-color: #333;
+        padding: 12px 25px;
+        margin: 5px;
+        margin-right: 7px;
+        border-radius: 30px;
+        border: 2px solid #e5e5ee;
+        box-shadow: 0 10px 10px -8px rgb(0 0 0 / 78%);
+
+    }
+    .btn.active{
+        border-color: #409151;;
+    }
+
+    .bio-text .social i{
+        color: #e5e5e5;
+        font-size: 18px;
+        margin-right: 10px;
+        transition: 0.5s;
+    }
+
+    .bio-text .social i:hover{
+        color:#409151;
+        transform: rotate(360deg);
+    }
+
+    @media(max-width:930px)
+    {
+        nav .togglebtn{
+            display: initial;
+        }
+        .click {
+            top: 45px;
+        }
+        .click span{
+            position:absolute;
+            margin-top: 12px;
+        }
+        .click span:first-child{
+            transform: rotate(-45deg);
+        }
+        .click span:nth-child(2)
+        {
+            opacity: 0;
+            margin: 0;
+        }
+        .click span:last-child{
+            transform: rotate(45deg);
+            top: 0;
+        }
+        nav .navlinks{
+            position: absolute;
+            top: 110px;
+            right: -60;
+            bottom: 0;
+            width: 60%;
+            height: 100vh;
+            background-color: #222;
+            z-index: 3;
+            box-shadow: 5px 13px 30px rgba(0,0,0,0.1);
+            transition: 0.5s;
+            padding: 25px 0px;
+        }
+        nav .navlinks li{
+            display: block;
+        }
+        nav .navlinks li a{
+            display: block;
+            margin-bottom: 15px;
+            text-align: center;
+
+        }
+        nav .navlinks{
+            right:0;
+        }
+    }
+    @media(max-width:768px)
+    {
+        .container{
+            flex-direction: column;
+            padding-top: 2rem;
+        }
+        .bio-text{
+            padding: 40px 0px;
+        }
+    }
+        
+
+
+
+
+    </style>
+
+
+
+
+
+
+</head>
+
+
+<body>
+
+ <div class="hero-header">
+        <div class="warapper">
+             <header>
+                <div class="logo">
+                    <i class="fa-solid fa-m"></i>
+                    <div class="logo-text">y Portfolio</div>
+                </div>
+
+                <nav>
+                    <div class="togglebtn">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+
+                    </div>
+
+                    <ul class="navlinks">
+
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Me</a></li>
+                        <li><a href="#">Projects</a></li>
+                        <li><a href="#">Contact Me</a></li>
+
+                    </ul>
+                </nav>
+
+                
+
+             </header>
+
+             <div class="container">
+                <div class="my-pic">
+                    <img src="images/photob.jpg" alt="profile pic">
+                </div>
+
+                <div class="bio-text">
+                    <h5>Hi I'm <span class="input"><h1>Masindi Mulisa</h1></span></h5>
+                       
+                    <h5><p>a student from the University of Venda studying bachelor of sciences in compputer sciences.
+                        I'm intrested in software development and i see myself being a successful one in future, to those who'd like,
+                        to know about me im a person who is always positive and believes in <u><b>Living your life to the fullest.</b></u>
+                        <br>
+                        <br>
+                        So far the only thing that i have achieved in life is obtainign an NSC being s grade 12 certificate,
+                        I see myself going far in life and furthering my studies after obtaining my degree, some of the prjects i have done are to create 
+                        a calculator using java and getting familiar with python.
+                        <br>
+                        <br>
+                        I'm a go getter, hard worker, a patient person and im persistant in achieving my goals.
+                        <br>
+
+                        Email address: mulisamasindi00@gmail.com
+                    </p></h5>
+                    <br>
+
+                    <i><u><a href="https://github.com/">
+                        Visit my github account.
+                    </a></u></i>
+
+
+
+                    <div class="btn-group">
+                        <a href="#" class="btn active">Projects</a>
+                        <a href="#" class="btn">Contanct</a>
+                        <a href="#" class="btn">Links</a>
+                    </div>
+
+                    <div class="social">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-dribble"></i></a>
+                    </div>
+        
+
+
+                </div>
+
+
+
+             </div>
+
+
+        </div>
+    </div>
+    <script> src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.0/typed.min.js.map"</script>
+    <script>
+        var togglebtn=document.querySelector(".togglebtn")
+        var nav=document.querySelector(".navlinks")
+        var links=document.querySelector(".navlinks li")
+
+        togglebtn.addEventListener("click", function(){
+            this.classList.toggle("click");
+            nav.classList.toggle("open");
+
+        })
+
+        var typed=new Typed(".input",{
+            strings: ["Frontend Developer", "UX Designer", "Web designer"],
+            typedSpeed:70,
+            backspeed:55,
+
+        })
+    </script>
+
+</body>
+
+</html>
